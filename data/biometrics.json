@@ -2,7 +2,7 @@
   "metrics": {
     "system_recovery": 62,
     "neural_sync": 7.2,
-    "metabolic_output": 801,
+    "metabolic_output": 1849,
     "current_heart_rate": 70
   },
   "trends": {
@@ -14,7 +14,7 @@
       1912,
       2013,
       2189,
-      801
+      1849
     ],
     "heart_rate_24h": [
       70,
@@ -43,5 +43,5 @@
       70
     ]
   },
-  "last_updated": "2026-12-08T09:31:08.793270+00:00"
+  "last_updated": "2026-12-08T21:41:04.645177+00:00"
 }
