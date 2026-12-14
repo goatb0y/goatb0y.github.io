@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-stylesheet type="text/xsl" href="/feed.xsl"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Siddharth Arya // Personal Logs</title>
+    <link>https://sid.com.de/</link>
+    <atom:link href="https://sid.com.de/feed.xml" rel="self" type="application/rss+xml" />
+    <description>Service design, design research, makerspaces, and existential systems.</description>
+    <language>en</language>
+    <lastBuildDate>Mon, 14 Dec 2026 13:38:57 +0000</lastBuildDate>
+    <item>
+      <title>The mortality probe: Designing for existential reflections</title>
+      <link>https://sid.com.de/sign/mortality-probe</link>
+      <guid isPermaLink="true">https://sid.com.de/sign/mortality-probe</guid>
+      <pubDate>Thu, 26 Feb 2026 00:00:00 +0000</pubDate>
+      <category>Humanist Funerals in Sweden</category>
+      <description>Exploring the boundaries of life and death through design interventions.</description>
+    </item>
+    <item>
+      <title>Mapping dying in Sweden: A GIGA-map</title>
+      <link>https://sid.com.de/sign/giga-map</link>
+      <guid isPermaLink="true">https://sid.com.de/sign/giga-map</guid>
+      <pubDate>Wed, 25 Feb 2026 00:00:00 +0000</pubDate>
+      <category>Humanist Funerals in Sweden</category>
+      <description>A holistic visualization of the systems surrounding death and mourning in Swedish society.</description>
+    </item>
+  </channel>
+</rss>

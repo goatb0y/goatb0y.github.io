@@ -1,25 +1,32 @@
 /**
  * face-effect.js
  * Implements a 3D face follow-cursor effect using a 9x9 grid video.
+ * Buffers frames after window.load, batches with requestAnimationFrame,
+ * deduplicates identical frame indices, and adds subtle scroll gaze on mobile.
  */
 
 (function () {
     const video = document.getElementById('face-video');
     if (!video) return;
 
-    let videoLoaded = false;
-    let width, height, centerX, centerY;
-    let mouseX = 0, mouseY = 0;
-    let targetX = 0, targetY = 0;
-    const range = 500; // Sensitivity radius
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (prefersReducedMotion.matches) {
+        return;
+    }
 
-    // Wait for metadata to ensure duration is available
-    video.addEventListener('loadedmetadata', () => {
-        videoLoaded = true;
-        updateDimensions();
-        // Initial look at camera (center of 9x9 grid)
-        updateFace(0.5, 0.5);
-    });
+    let videoLoaded = false;
+    let width = 0;
+    let height = 0;
+    let centerX = 0;
+    let centerY = 0;
+    let lastFrameIndex = -1;
+    let pendingNx = 0.5;
+    let pendingNy = 0.5;
+    let rafId = null;
+
+    const range = 500;
+    const gridSize = 9;
+    const totalFrames = gridSize * gridSize;
 
     function updateDimensions() {
         const rect = video.getBoundingClientRect();
@@ -29,62 +36,83 @@
         centerY = rect.top + height / 2;
     }
 
-    window.addEventListener('resize', updateDimensions);
+    video.addEventListener('loadedmetadata', () => {
+        videoLoaded = true;
+        updateDimensions();
+        commitFrame(0.5, 0.5);
+    });
+
+    // Upgrade preload in background once initial page load completes
+    window.addEventListener('load', () => {
+        if (video.readyState < 3 && video.preload !== 'auto') {
+            video.preload = 'auto';
+            video.load();
+        }
+    }, { once: true });
+
+    if (typeof ResizeObserver !== 'undefined') {
+        const ro = new ResizeObserver(updateDimensions);
+        ro.observe(video);
+    } else {
+        window.addEventListener('resize', updateDimensions);
+    }
     window.addEventListener('scroll', updateDimensions, { passive: true });
 
-    function handleMouseMove(e) {
-        if (!videoLoaded) return;
+    function commitFrame(nx, ny) {
+        if (!video.duration || video.offsetParent === null || document.hidden) return;
 
-        let clientX, clientY;
-
-        if (e.type === 'touchmove') {
-            clientX = e.touches[0].clientX;
-            clientY = e.touches[0].clientY;
-        } else {
-            clientX = e.clientX;
-            clientY = e.clientY;
-        }
-
-        if (clientX === undefined || clientY === undefined) return;
-
-        // Calculate dx and dy from -1 to 1 based on cursor distance from center
-        let dx = (clientX - centerX) / range;
-        let dy = (clientY - centerY) / range;
-
-        // Final Normalized Coordinates (0 to 1)
-        // Invert NX as per handover note: "Invert the X-axis but keep Y standard 
-        // to ensure the face 'follows' the mouse"
-        let nx = Math.max(0, Math.min(1, (1 - dx) / 2));
-        let ny = Math.max(0, Math.min(1, (dy + 1) / 2));
-
-        updateFace(nx, ny);
-    }
-
-    function updateFace(nx, ny) {
-        if (!video.duration) return;
-
-        // Grid is 9x9 (81 frames)
-        const gridSize = 9;
-        const totalFrames = gridSize * gridSize;
-
-        // Find the Row/Column with proper clamping
-        const col = Math.min(gridSize - 1, Math.floor(nx * gridSize));
-        const row = Math.min(gridSize - 1, Math.floor(ny * gridSize));
-
-        // Calculate Index (row-by-row: Top-Left -> Top-Right -> Bottom-Right)
+        const col = Math.min(gridSize - 1, Math.max(0, Math.floor(nx * gridSize)));
+        const row = Math.min(gridSize - 1, Math.max(0, Math.floor(ny * gridSize)));
         const index = row * gridSize + col;
 
-        // Calculate Timestamp
-        const timestamp = (index / totalFrames) * video.duration;
+        if (index === lastFrameIndex) return;
+        lastFrameIndex = index;
 
-        // Instant seek (optimized via All-Intra frames)
-        video.currentTime = timestamp;
+        video.currentTime = (index / totalFrames) * video.duration;
     }
 
-    // Attach listeners
-    window.addEventListener('mousemove', handleMouseMove);
-    window.addEventListener('touchmove', handleMouseMove, { passive: true });
+    function scheduleUpdate(clientX, clientY) {
+        if (!videoLoaded || video.offsetParent === null || document.hidden) return;
+        if (centerX === 0 && centerY === 0) updateDimensions();
 
-    // Periodically update dimensions to handle scrolling or layout shifts
-    setInterval(updateDimensions, 2000);
+        const dx = (clientX - centerX) / range;
+        const dy = (clientY - centerY) / range;
+
+        pendingNx = Math.max(0, Math.min(1, (1 - dx) / 2));
+        pendingNy = Math.max(0, Math.min(1, (dy + 1) / 2));
+
+        if (!rafId) {
+            rafId = requestAnimationFrame(() => {
+                rafId = null;
+                commitFrame(pendingNx, pendingNy);
+            });
+        }
+    }
+
+    window.addEventListener('mousemove', (e) => {
+        scheduleUpdate(e.clientX, e.clientY);
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+        if (e.touches && e.touches[0]) {
+            scheduleUpdate(e.touches[0].clientX, e.touches[0].clientY);
+        }
+    }, { passive: true });
+
+    // Subtle scroll-linked gaze on mobile/touch viewports
+    const scroller = document.getElementById('content-scroller');
+    if (scroller) {
+        scroller.addEventListener('scroll', () => {
+            if (!videoLoaded || window.innerWidth > 900 || video.offsetParent === null) return;
+            const ny = Math.max(0.25, Math.min(0.85, 0.5 + scroller.scrollTop / 500));
+            pendingNx = 0.5;
+            pendingNy = ny;
+            if (!rafId) {
+                rafId = requestAnimationFrame(() => {
+                    rafId = null;
+                    commitFrame(pendingNx, pendingNy);
+                });
+            }
+        }, { passive: true });
+    }
 })();

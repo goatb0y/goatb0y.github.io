@@ -1,62 +1,107 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="dark">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Siddharth Arya | Personal Logs </title>
+    <title>Siddharth Arya | Design Researcher &amp; Maker</title>
+    <meta name="description" content="Personal website and field logs of Siddharth Arya — Service Design, Design Research, Physical & Digital Prototyping, and Makerspace Ecosystems. Based in Bangalore, open to opportunities in Sweden.">
+    <meta name="author" content="Siddharth Arya">
+    <link rel="canonical" href="https://sid.com.de/">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+    <link rel="alternate" type="application/rss+xml" title="Siddharth Arya // Personal Logs" href="/feed.xml">
+
+    <!-- OpenGraph & Twitter Card -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="SID.COM.DE // SIGN">
+    <meta property="og:title" content="Siddharth Arya | Design Researcher &amp; Maker">
+    <meta property="og:description" content="Service Design, Design Research, Physical & Digital Prototyping, and Makerspace Ecosystems.">
+    <meta property="og:url" content="https://sid.com.de/">
+    <meta property="og:image" content="https://sid.com.de/assets/images/dithered-sid.PNG">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Siddharth Arya | Design Researcher &amp; Maker">
+    <meta name="twitter:description" content="Service Design, Design Research, Physical & Digital Prototyping, and Makerspace Ecosystems.">
+    <meta name="twitter:image" content="https://sid.com.de/assets/images/dithered-sid.PNG">
+
+    <!-- Structured Data -->
+    <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Siddharth Arya","url":"https://sid.com.de","jobTitle":"Design Researcher & Maker","email":"mailto:hello@sid.com.de","sameAs":["https://linkedin.com/in/siddoh"],"homeLocation":{"@type":"Place","name":"Bangalore, India"}}</script>
+
+    <!-- Prevent Theme Flash Before Paint -->
+    <script>
+        (function () {
+            try {
+                var saved = localStorage.getItem('sysTheme');
+                var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+                document.documentElement.dataset.theme = theme;
+            } catch (e) { }
+        })();
+    </script>
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Anaheim:wght@400..800&family=JetBrains+Mono:wght@400;500&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="/assets/css/styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Anaheim:wght@400..800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/css/bundle.css">
 
-    <!-- Markdown Parser -->
-    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
-
-    <!-- Mermaid Diagrams -->
-    <script src="https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.min.js"></script>
+    <!-- Markdown Parser (Pinned & Deferred) -->
+    <script defer src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 
     <!-- Data source for blog/projects -->
-    <script src="/assets/js/data.js"></script>
+    <script defer src="/assets/js/data.js"></script>
 
-    <!-- URL Restoration for Clean URLs (Option B) -->
-    <script type="text/javascript">
+    <!-- URL Restoration for SPA Fallback -->
+    <script>
         (function (l) {
             if (l.search[1] === 'p') {
                 var decoded = l.search.slice(1).split('&').map(function (s) {
-                    return s.replace(/~and~/g, '&')
+                    return s.replace(/~and~/g, '&');
                 }).filter(function (s) {
-                    return s.slice(0, 2) === 'p='
+                    return s.slice(0, 2) === 'p=';
                 })[0];
                 if (decoded) {
                     window.history.replaceState(null, null,
-                        l.pathname.slice(0, -1) + decoded.slice(2) +
-                        l.hash
+                        l.pathname.slice(0, -1) + decoded.slice(2) + l.hash
                     );
                 }
             }
-        }(window.location))
+        }(window.location));
     </script>
 </head>
 
 <body class="system-dashboard">
-    <!-- TOP BAR (Static) -->
+    <a href="#content-scroller" class="skip-link">SKIP TO MAIN CONTENT</a>
+
+    <!-- TOP TELEMETRY BAR -->
     <header class="sys-bar top">
-        <div class="sys-title"> SID.COM.DE/SIGN </div>
-        <div class="sys-status">SYSTEM STATUS: OPTIMAL</div>
+        <div class="sys-bar-left">
+            <button type="button" class="sys-brand" id="home-brand-btn" title="Return to Dashboard">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span>SID.COM.DE // SIGN</span>
+            </button>
+            <span class="sys-status-pill">SYSTEM STATUS: OPTIMAL</span>
+        </div>
+        <div class="sys-bar-right">
+            <span class="sys-clock" id="sys-clock" aria-label="Bangalore local time">BLR // --:--:-- IST</span>
+            <button type="button" class="sys-top-btn" id="cmd-palette-trigger" title="Open Command Palette (Ctrl/Cmd + K)">
+                <span>SEARCH</span>
+                <kbd>⌘K</kbd>
+            </button>
+            <button type="button" class="sys-top-btn" id="theme-toggle" title="Toggle Stealth / Paper Theme" aria-label="Toggle color theme">
+                <span id="theme-toggle-label">◐ STEALTH</span>
+            </button>
+        </div>
     </header>
 
     <div class="dashboard-wrapper">
-        <!-- SIDEBAR (Left Pane) -->
-        <nav class="sys-sidebar" id="mobile-sidebar">
+        <!-- SIDEBAR SHELL (Decouples drawer transform from mobile floating audio sheet) -->
+        <div class="sidebar-shell">
+            <!-- SIDEBAR (Left Pane) -->
+            <nav class="sys-sidebar" id="mobile-sidebar" aria-label="Archive Navigation">
             <div class="sidebar-top">
                 <div class="search-container">
                     <div class="search-header">
-                        <input type="text" id="post-search" placeholder="Search database..." class="sys-input"
-                            autocomplete="off" />
-                        <button id="btn-expand-all" class="sys-action-btn" title="Expand All">
+                        <input type="text" id="post-search" placeholder="Filter index..." class="sys-input"
+                            autocomplete="off" aria-label="Filter posts in sidebar" />
+                        <button type="button" id="btn-expand-all" class="sys-action-btn" title="Expand All Folders" aria-label="Expand All Folders">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <polyline points="15 3 21 3 21 9"></polyline>
@@ -65,7 +110,7 @@
                                 <line x1="3" y1="21" x2="10" y2="14"></line>
                             </svg>
                         </button>
-                        <button id="btn-collapse-all" class="sys-action-btn" title="Collapse All">
+                        <button type="button" id="btn-collapse-all" class="sys-action-btn" title="Collapse All Folders" aria-label="Collapse All Folders">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <polyline points="4 14 10 14 10 20"></polyline>
@@ -77,8 +122,7 @@
                     </div>
                 </div>
                 <div class="tree-container">
-                    <div class="folder-item post-link home-link" data-id="home"
-                        style="margin-bottom: 15px; border-bottom: 1px solid var(--sys-border); padding-bottom: 15px; border-radius: 0;">
+                    <div class="folder-item post-link home-link" data-id="home" role="button" tabindex="0">
                         <span class="folder-icon-wrapper">
                             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor"
                                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="sys-icon">
@@ -97,7 +141,7 @@
             <div id="sidebar-post-tab" class="sidebar-post-tab" style="display: none;">
                 <div class="post-tab-header">
                     <span class="post-tab-title">ACTIVE LOG</span>
-                    <span class="post-tab-close" id="close-post-tab">×</span>
+                    <button type="button" class="post-tab-close" id="close-post-tab" aria-label="Close active log">&times;</button>
                 </div>
                 <div class="post-tab-info">
                     <div class="post-tab-name" id="sidebar-post-name">---</div>
@@ -106,127 +150,141 @@
             </div>
 
             <div class="sidebar-bottom">
-                <div class="about-expander" id="about-toggle">
+                <button type="button" class="about-expander" id="about-toggle" aria-expanded="false">
                     <span class="about-title">PERSONNEL DOSSIER</span>
                     <span class="indicator" id="about-indicator">+</span>
-                </div>
+                </button>
                 <div class="about-content" id="about-content">
                     <div class="profile-pic-container">
                         <img src="/assets/images/profile.webp" alt="Siddharth Arya" class="about-profile-pic">
                     </div>
-                    <h1>SIDDHARTH ARYA</h1>
+                    <h2>SIDDHARTH ARYA</h2>
                     <p class="role">DESIGN RESEARCHER / MAKER</p>
                     <p class="bio">A techno-optimist design generalist focused on meaningful design, systems thinking,
-                        and elegant integrations. </p>
-                </div>
-            </div>
-
-            <!-- RELOCATED AUDIO WIDGET -->
-            <div class="floating-music-panel sidebar-music-panel" id="floating-audio-widget">
-                <!-- Toggle Header (Sidebar Only) -->
-                <div class="music-expander" id="music-toggle">
-                    <div class="music-expander-left">
-                        <span class="music-title">SUBSPACE AUDIO</span>
-                        <span class="music-active-info" id="collapsed-track-info"></span>
-                    </div>
-                    <span class="indicator" id="music-indicator">−</span>
-                </div>
-
-                <!-- Peek Handle (Mobile Only Strip) -->
-                <div class="floating-audio-peek">
-                    <div class="peek-info">
-                        <span class="peek-status">LIVE</span>
-                        <span class="peek-track" id="peek-track-name">INITIALIZING...</span>
-                    </div>
-                    <div class="peek-controls">
-                        <button class="sys-action-btn" id="peek-play-pause">
-                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                            </svg>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Main Player Area (Permanent in Sidebar, Hidden/Peek on Mobile) -->
-                <div class="floating-audio-full">
-                    <div class="audio-main-layout">
-                        <!-- Art / Visualizer -->
-                        <div class="audio-visualizer-container">
-                            <div id="yt-player-container">
-                                <div id="yt-player"></div>
-                            </div>
-                            <!-- Equalizer Overlay -->
-                            <div class="equalizer" id="equalizer">
-                                <!-- Bars Injected by JS -->
-                            </div>
-                        </div>
-
-                        <!-- UI Controls & Info -->
-                        <div class="audio-ui-col">
-                            <div class="audio-info-row">
-                                <div class="audio-status">SUBSPACE AUDIO // v6.0</div>
-                                <div class="audio-title marquee-parent" id="audio-title">---</div>
-                                <div class="audio-artist marquee-parent" id="audio-artist">---</div>
-                            </div>
-
-                            <div class="audio-bottom-row">
-                                <div class="audio-controls">
-                                    <button class="sys-action-btn" id="audio-prev" title="PREVIOUS">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <polygon points="19 20 9 12 19 4 19 20"></polygon>
-                                            <line x1="5" y1="19" x2="5" y2="5"></line>
-                                        </svg>
-                                    </button>
-                                    <button class="sys-action-btn play-btn" id="audio-play-pause" title="PLAY / PAUSE">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
-                                        </svg>
-                                    </button>
-                                    <button class="sys-action-btn" id="audio-next" title="NEXT">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <polygon points="5 4 15 12 5 20 5 4"></polygon>
-                                            <line x1="19" y1="5" x2="19" y2="19"></line>
-                                        </svg>
-                                    </button>
-                                    <button class="sys-action-btn" id="audio-mute" title="TOGGLE AUDIO">
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                                            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-                                            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07">
-                                            </path>
-                                        </svg>
-                                    </button>
-                                </div>
-
-                                <div class="audio-progress-area">
-                                    <div class="progress-bar-bg" id="audio-progress-bar">
-                                        <div class="progress-bar-fill" id="audio-progress-fill"></div>
-                                    </div>
-                                    <div class="progress-time">
-                                        <span id="audio-current-time">00:00</span>
-                                        <span id="audio-duration">00:00</span>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
+                        and physical/digital prototyping.</p>
+                    <div class="sidebar-quick-links">
+                        <a href="mailto:hello@sid.com.de" class="sidebar-link-pill">EMAIL</a>
+                        <a href="https://linkedin.com/in/siddoh" target="_blank" rel="noopener noreferrer" class="sidebar-link-pill">LINKEDIN ↗</a>
+                        <a href="https://drive.google.com/file/d/18RhpkXNTpdee1n3KLuqbKZqa_usMnH8Y/view?usp=drive_link" target="_blank" rel="noopener noreferrer" class="sidebar-link-pill">CV ↗</a>
                     </div>
                 </div>
             </div>
         </nav>
 
-        <!-- MAIN CONTENT (Right Pane) -->
-        <main class="sys-main-pane">
-            <!-- Mobile Menu Toggle -->
-            <div class="mobile-top-bar" id="mobile-top-bar">
-                <button class="mobile-nav-toggle" id="mobile-nav-toggle">
-                    [ ACCESS INDEX ]
-                </button>
-                <div class="marquee-container" id="mobile-marquee">
-                    <span class="marquee-text" id="marquee-text"></span>
+        <!-- SUBSPACE AUDIO WIDGET (Sibling of mobile-sidebar so fixed positioning works on mobile) -->
+        <div class="floating-music-panel sidebar-music-panel" id="floating-audio-widget">
+            <button type="button" class="music-expander" id="music-toggle" aria-expanded="true">
+                <div class="music-expander-left">
+                    <span class="music-title">SUBSPACE AUDIO</span>
+                    <span class="music-active-info" id="collapsed-track-info"></span>
+                </div>
+                <span class="indicator" id="music-indicator">−</span>
+            </button>
+
+            <!-- Mobile Peek Strip -->
+            <div class="floating-audio-peek">
+                <div class="peek-info">
+                    <span class="peek-status">AUDIO</span>
+                    <span class="peek-track" id="peek-track-name">STANDBY // TAP PLAY</span>
+                </div>
+                <div class="peek-controls">
+                    <button type="button" class="sys-action-btn" id="peek-play-pause" aria-label="Play or pause audio">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                        </svg>
+                    </button>
+                    <button type="button" class="sys-action-btn peek-collapse-btn" id="peek-collapse-btn" aria-label="Minimize audio player">✕</button>
                 </div>
             </div>
 
-            <!-- Sticky Header inside right pane -->
-            <header class="content-header" id="content-header" style="visibility: hidden; opacity: 0;">
+            <!-- Full Player -->
+            <div class="floating-audio-full">
+                <div class="audio-main-layout">
+                    <div class="audio-visualizer-container">
+                        <div id="yt-player-container">
+                            <div id="yt-player"></div>
+                        </div>
+                        <div class="equalizer" id="equalizer"></div>
+                    </div>
+
+                    <div class="audio-ui-col">
+                        <div class="audio-info-row">
+                            <div class="audio-status-row">
+                                <div class="audio-status" id="audio-status-label">STANDBY // CLICK PLAY TO STREAM</div>
+                                <a href="https://music.youtube.com/playlist?list=PL5AFV1HsQbkyE2A6ALd614B80lvV-NclH"
+                                    target="_blank" rel="noopener noreferrer" class="audio-ext-link" id="audio-ext-link"
+                                    title="Open Playlist on YouTube Music">[ YT ↗ ]</a>
+                            </div>
+                            <div class="audio-title marquee-parent" id="audio-title">SUBSPACE MIX</div>
+                            <div class="audio-artist marquee-parent" id="audio-artist">YOUTUBE STREAM (ON DEMAND)</div>
+                        </div>
+
+                        <div class="audio-bottom-row">
+                            <div class="audio-controls">
+                                <button type="button" class="sys-action-btn" id="audio-prev" title="Previous Track" aria-label="Previous Track">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="19 20 9 12 19 4 19 20"></polygon>
+                                        <line x1="5" y1="19" x2="5" y2="5"></line>
+                                    </svg>
+                                </button>
+                                <button type="button" class="sys-action-btn play-btn" id="audio-play-pause" title="Play / Pause" aria-label="Play or Pause">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                                    </svg>
+                                </button>
+                                <button type="button" class="sys-action-btn" id="audio-next" title="Next Track" aria-label="Next Track">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="5 4 15 12 5 20 5 4"></polygon>
+                                        <line x1="19" y1="5" x2="19" y2="19"></line>
+                                    </svg>
+                                </button>
+                                <button type="button" class="sys-action-btn" id="audio-mute" title="Toggle Mute" aria-label="Toggle Mute">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                                    </svg>
+                                </button>
+                            </div>
+
+                            <div class="audio-volume-row">
+                                <span class="audio-volume-label">VOL</span>
+                                <input type="range" id="audio-volume" class="audio-volume-slider" min="0" max="100" value="80" aria-label="Audio Volume">
+                                <span class="audio-volume-val" id="audio-volume-val">80%</span>
+                            </div>
+
+                            <div class="audio-progress-area">
+                                <div class="progress-bar-bg" id="audio-progress-bar" role="slider" aria-label="Audio Seek Bar" tabindex="0">
+                                    <div class="progress-bar-fill" id="audio-progress-fill"></div>
+                                </div>
+                                <div class="progress-time">
+                                    <span id="audio-current-time">00:00</span>
+                                    <span id="audio-duration">00:00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+
+        <!-- MAIN CONTENT (Right Pane) -->
+        <main class="sys-main-pane">
+            <!-- Mobile Compact Header -->
+            <div class="mobile-top-bar" id="mobile-top-bar">
+                <button type="button" class="mobile-brand-btn" id="mobile-brand-btn">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span>SID.COM.DE</span>
+                </button>
+                <div class="mobile-bar-actions">
+                    <button type="button" class="mobile-icon-btn" id="mobile-search-btn" aria-label="Open Command Search">⌘K</button>
+                    <button type="button" class="mobile-icon-btn" id="mobile-theme-btn" aria-label="Toggle Theme">◐</button>
+                    <button type="button" class="mobile-icon-btn" id="mobile-nav-toggle">INDEX</button>
+                </div>
+            </div>
+
+            <!-- Sticky Header inside right pane (visible on article pages) -->
+            <header class="content-header" id="content-header" style="display: none; visibility: hidden; opacity: 0;">
                 <div class="content-header-inner">
                     <div class="header-spacer"></div>
                     <div class="header-content-wrapper">
@@ -235,11 +293,18 @@
                         <div class="post-meta" id="content-meta">
                             <span id="content-date">DATE</span>
                             <span class="separator">//</span>
-                            <span>SIDDHARTH ARYA</span>
+                            <span id="content-reading-time">3 MIN READ</span>
+                            <span class="separator post-author-label">//</span>
+                            <span class="post-author-label">SIDDHARTH ARYA</span>
+                            <span class="separator post-zoom-tip">//</span>
+                            <span class="post-zoom-tip">CLICK ANY IMAGE TO ZOOM</span>
                             <span class="separator">//</span>
-                            <button id="share-btn" class="sys-btn-link">[ SHARE LINK ]</button>
+                            <button type="button" id="share-btn" class="sys-btn-link">[ SHARE LINK ]</button>
                         </div>
                     </div>
+                </div>
+                <div class="reading-progress-track" aria-hidden="true">
+                    <div class="reading-progress-fill" id="reading-progress-bar"></div>
                 </div>
             </header>
 
@@ -248,19 +313,22 @@
                 <div class="sys-home-view" id="home-view">
                     <div class="home-grid">
 
-                        <!-- 01 — Dossier: full-width horizontal banner -->
-                        <div class="bento-widget bento-dossier" style="--widget-color: var(--sys-accent)">
+                        <!-- 01-A — Dossier -->
+                        <section class="bento-widget bento-dossier" style="--widget-color: var(--sys-accent)" aria-label="Personnel Dossier">
                             <div class="bento-texture"></div>
                             <div class="bento-header">
                                 <div class="bento-title-wrapper">
                                     <span class="bento-id">01-A</span>
                                     <span class="bento-title">PERSONNEL DOSSIER</span>
                                 </div>
-                                <div class="bento-status-light"></div>
+                                <div class="bento-header-meta">
+                                    <span class="bento-location-badge">BANGALORE, IN // OPEN TO OPPORTUNITIES IN SWEDEN</span>
+                                    <div class="bento-status-light" aria-hidden="true"></div>
+                                </div>
                             </div>
                             <div class="bento-content dossier-layout">
                                 <div class="home-profile-pic">
-                                    <video id="face-video" muted playsinline preload="auto"
+                                    <video id="face-video" poster="/assets/images/dithered-sid.PNG" muted playsinline preload="metadata"
                                         style="width: 100%; height: 100%; object-fit: cover; pointer-events: none;">
                                         <source src="/assets/images/face_grid.webm" type="video/webm">
                                     </video>
@@ -268,65 +336,83 @@
                                 <div class="home-intro-text">
                                     <h1>SIDDHARTH ARYA</h1>
                                     <p class="role">DESIGN RESEARCHER / MAKER</p>
-                                    <p class="bio">I do Service Design, Design Research, and both Physical and Digital
-                                        Prototyping. <br> 5+ years of experience in setting up makerspaces and community
-                                        engagement in hardware innovation ecosystems. </p>
+                                    <p class="bio">I practice Service Design, Design Research, and Physical + Digital Prototyping.
+                                        5+ years of experience building national makerspaces, leading engineering teams, and shaping hardware innovation ecosystems.</p>
+                                    <p class="bio-availability">Currently based in Bangalore, India — selectively exploring service design &amp; research opportunities in Sweden.</p>
+                                    <div class="dossier-domains">
+                                        <span class="domain-chip">SERVICE DESIGN</span>
+                                        <span class="domain-chip">GIGA-MAPPING</span>
+                                        <span class="domain-chip">PHYSICAL COMPUTING</span>
+                                        <span class="domain-chip">MAKERSPACES</span>
+                                    </div>
                                 </div>
                                 <div class="dossier-stats">
                                     <div class="dossier-stat">
                                         <span class="ds-label">EMAIL</span>
-                                        <a href="mailto:hello@sid.com.de" class="ds-value ds-button">HELLO@SID.COM.DE
-                                            ↗</a>
+                                        <div class="ds-action-row">
+                                            <a href="mailto:hello@sid.com.de" class="ds-button">HELLO@SID.COM.DE ↗</a>
+                                            <button type="button" class="ds-button ds-copy-btn" id="copy-email-btn" title="Copy email address" aria-label="Copy email address">COPY</button>
+                                        </div>
                                     </div>
                                     <div class="dossier-stat">
                                         <span class="ds-label">LINKEDIN</span>
-                                        <a href="https://linkedin.com/in/siddoh" target="_blank"
-                                            class="ds-value ds-button">LINKEDIN.COM/IN/SIDDOH ↗</a>
+                                        <a href="https://linkedin.com/in/siddoh" target="_blank" rel="noopener noreferrer"
+                                            class="ds-button">LINKEDIN.COM/IN/SIDDOH ↗</a>
                                     </div>
                                     <div class="dossier-stat">
                                         <span class="ds-label">CURRICULUM VITAE</span>
                                         <a href="https://drive.google.com/file/d/18RhpkXNTpdee1n3KLuqbKZqa_usMnH8Y/view?usp=drive_link"
-                                            target="_blank" class="ds-value ds-button"> VIEW CV ↗</a>
+                                            target="_blank" rel="noopener noreferrer" class="ds-button">VIEW CV ↗</a>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </section>
 
-                        <!-- 02 — Logs: left half stack -->
-                        <div class="bento-widget bento-logs" style="--widget-color: var(--sys-accent-alt)">
+                        <!-- 02-B — Multi-Module Instrument Deck -->
+                        <section class="bento-widget bento-logs" style="--widget-color: var(--sys-accent-alt)" aria-label="Research Logs, Projects, Career and Telemetry">
                             <div class="bento-texture"></div>
                             <div class="bento-header">
                                 <div class="bento-title-wrapper">
                                     <span class="bento-id">02-B</span>
-                                    <div class="bento-tabs">
-                                        <button class="bento-tab" data-tab="project-gallery"
-                                            style="display: none;">PROJECT
-                                            GALLERY</button>
-                                        <button class="bento-tab active" data-tab="recent-posts-list">RECENT
-                                            LOGS</button>
-                                        <button class="bento-tab" data-tab="career-journey">CAREER JOURNEY</button>
-                                        <button class="bento-tab" data-tab="quantified-self">QUANTIFIED SELF</button>
+                                    <div class="bento-tabs" role="tablist" aria-label="Dashboard Modules">
+                                        <button type="button" class="bento-tab active" role="tab" aria-selected="true"
+                                            data-tab="project-gallery" data-hash="projects">
+                                            <span>SELECTED WORKS</span>
+                                            <span class="tab-count" id="projects-count">0</span>
+                                        </button>
+                                        <button type="button" class="bento-tab" role="tab" aria-selected="false"
+                                            data-tab="recent-posts-list" data-hash="logs">
+                                            <span>FIELD LOGS</span>
+                                            <span class="tab-count" id="logs-count">0</span>
+                                        </button>
+                                        <button type="button" class="bento-tab" role="tab" aria-selected="false"
+                                            data-tab="career-journey" data-hash="career">
+                                            <span>CAREER &amp; SKILLS</span>
+                                        </button>
+                                        <button type="button" class="bento-tab" role="tab" aria-selected="false"
+                                            data-tab="quantified-self" data-hash="telemetry">
+                                            <span>QUANTIFIED SELF</span>
+                                        </button>
                                     </div>
                                 </div>
-                                <div class="bento-status-light"></div>
+                                <div class="bento-status-light" aria-hidden="true"></div>
                             </div>
                             <div class="bento-content">
-                                <div id="project-gallery" class="project-gallery-container gallery-grid"
-                                    style="display: none;">
+                                <div id="recent-posts-list" class="posts-list" role="tabpanel" style="display: none;">
+                                    <!-- Populated by app.js -->
+                                </div>
+
+                                <div id="project-gallery" class="project-gallery-container" role="tabpanel" style="display: flex;">
                                     <!-- Populated by projects.js -->
                                 </div>
 
-                                <div id="recent-posts-list" class="posts-list">
-                                    <!-- Populated by JS -->
-                                </div>
-
-                                <div id="career-journey" class="timeline-container" style="display: none;">
+                                <div id="career-journey" class="timeline-container" role="tabpanel" style="display: none;">
                                     <div class="career-timeline">
                                         <div class="timeline-item current">
                                             <div class="timeline-point"></div>
                                             <div class="timeline-content">
                                                 <div class="time-period">2025 — PRESENT</div>
-                                                <div class="time-title">VOLUNTEER & COMMUNITY ENGAGEMENT</div>
+                                                <div class="time-title">VOLUNTEER &amp; COMMUNITY ENGAGEMENT</div>
                                                 <div class="time-org">MAKERSPACE LINKÖPING / RÖDA KORSET</div>
                                                 <div class="time-desc">IT infrastructure administration, electronics
                                                     evaluation, and 3D printing workshop facilitation in Linköping.
@@ -364,7 +450,7 @@
                                                 <div class="time-title">MAKERSPACE CONSULTANT</div>
                                                 <div class="time-org">IKP KNOWLEDGE PARK</div>
                                                 <div class="time-desc">Directed the design and implementation of two
-                                                    regional makerspace facilities (Belgaum & Mysore).</div>
+                                                    regional makerspace facilities (Belgaum &amp; Mysore).</div>
                                             </div>
                                         </div>
 
@@ -393,7 +479,7 @@
 
                                     <div class="skills-matrix">
                                         <div class="skill-group">
-                                            <div class="skill-label">DESIGN & RESEARCH</div>
+                                            <div class="skill-label">DESIGN &amp; RESEARCH</div>
                                             <div class="skill-tags">
                                                 <span class="skill-tag">SERVICE DESIGN</span>
                                                 <span class="skill-tag">CO-DESIGN</span>
@@ -432,92 +518,266 @@
                                     </div>
                                 </div>
 
-                                <div id="quantified-self" class="project-gallery-container biometrics-tab-content"
+                                <div id="quantified-self" class="project-gallery-container biometrics-tab-content" role="tabpanel"
                                     style="display: none;">
                                     <div class="biometrics-widget">
-                                        <div class="bio-stats-col">
-                                            <div class="bio-stat">
-                                                <span class="bio-label">SYSTEM RECOVERY</span>
-                                                <span class="bio-value" id="bio-hrv">-- MS</span>
+                                        <div class="bio-sub-tabs" role="tablist" aria-label="Biometric Telemetry Channels">
+                                            <button type="button" class="bio-sub-tab active" data-bio-tab="hrv" role="tab" aria-selected="true">
+                                                <span class="bio-sub-tab-icon">♥</span>
+                                                <div class="bio-sub-tab-info-group">
+                                                    <span class="bio-sub-tab-label">SYSTEM RECOVERY</span>
+                                                    <span class="bio-sub-tab-hint">HRV</span>
+                                                </div>
+                                            </button>
+                                            <button type="button" class="bio-sub-tab" data-bio-tab="sleep" role="tab" aria-selected="false">
+                                                <span class="bio-sub-tab-icon">◉</span>
+                                                <div class="bio-sub-tab-info-group">
+                                                    <span class="bio-sub-tab-label">NEURAL SYNC</span>
+                                                    <span class="bio-sub-tab-hint">SLEEP</span>
+                                                </div>
+                                            </button>
+                                            <button type="button" class="bio-sub-tab" data-bio-tab="pulse" role="tab" aria-selected="false">
+                                                <span class="bio-sub-tab-icon">∿</span>
+                                                <div class="bio-sub-tab-info-group">
+                                                    <span class="bio-sub-tab-label">AUTONOMIC PULSE</span>
+                                                    <span class="bio-sub-tab-hint">24H HR</span>
+                                                </div>
+                                            </button>
+                                            <button type="button" class="bio-sub-tab" data-bio-tab="energy" role="tab" aria-selected="false">
+                                                <span class="bio-sub-tab-icon">⚡</span>
+                                                <div class="bio-sub-tab-info-group">
+                                                    <span class="bio-sub-tab-label">ENERGY OUTPUT</span>
+                                                    <span class="bio-sub-tab-hint">KCAL</span>
+                                                </div>
+                                            </button>
+                                        </div>
+
+                                        <!-- HRV Panel -->
+                                        <div class="bio-panel active" id="bio-panel-hrv">
+                                            <div class="bio-panel-header">
+                                                <div class="bio-panel-stat">
+                                                    <span class="bio-panel-label">CURRENT HRV</span>
+                                                    <div class="bio-value-row">
+                                                        <span class="bio-panel-value" id="bio-hrv">--</span>
+                                                        <span class="bio-panel-unit">MS</span>
+                                                    </div>
+                                                    <div class="bio-metrics-pills" id="bio-hrv-pills"></div>
+                                                </div>
+                                                <div class="bio-panel-info">
+                                                    <span class="bio-panel-description">Heart rate variability tracks
+                                                        autonomic nervous system recovery. Higher values reflect stronger stress resilience.</span>
+                                                    <span class="bio-panel-updated" id="bio-updated-hrv">LAST SYNC: --</span>
+                                                </div>
                                             </div>
-                                            <div class="bio-stat">
-                                                <span class="bio-label">NEURAL SYNC</span>
-                                                <span class="bio-value" id="bio-sleep">-- HRS</span>
-                                            </div>
-                                            <div class="bio-stat">
-                                                <span class="bio-label">ENERGY OUTPUT</span>
-                                                <span class="bio-value" id="bio-energy">-- KCAL</span>
+                                            <div class="bio-chart-wrapper">
+                                                <div class="bio-chart-area">
+                                                    <svg id="chart-hrv" class="telemetry-svg-v2"></svg>
+                                                    <div class="chart-tooltip" id="tooltip-hrv"></div>
+                                                </div>
                                             </div>
                                         </div>
-                                        <div class="bio-charts-container">
-                                            <div class="bio-chart-group">
-                                                <div class="chart-header">
-                                                    <span class="chart-title">LIVE HEART RATE TELEMETRY</span>
-                                                    <span class="chart-value" id="live-hr">-- BPM</span>
+
+                                        <!-- Sleep Panel -->
+                                        <div class="bio-panel" id="bio-panel-sleep">
+                                            <div class="bio-panel-header">
+                                                <div class="bio-panel-stat">
+                                                    <span class="bio-panel-label">LAST SYNC DURATION</span>
+                                                    <div class="bio-value-row">
+                                                        <span class="bio-panel-value" id="bio-sleep">--</span>
+                                                        <span class="bio-panel-unit">HRS</span>
+                                                    </div>
+                                                    <div class="bio-metrics-pills" id="bio-sleep-pills"></div>
                                                 </div>
-                                                <div class="bio-chart-col live-chart">
-                                                    <svg id="chart-hr" class="telemetry-svg"></svg>
+                                                <div class="bio-panel-info">
+                                                    <span class="bio-panel-description">Rest cycle duration across the last 7 days, synced daily from wearable health telemetry.</span>
+                                                    <span class="bio-panel-updated" id="bio-updated-sleep">LAST SYNC: --</span>
                                                 </div>
                                             </div>
-                                            <div class="bio-chart-group">
-                                                <div class="chart-header">
-                                                    <span class="chart-title">7-DAY METABOLIC TREND</span>
+                                            <div class="bio-chart-wrapper">
+                                                <div class="bio-chart-area">
+                                                    <svg id="chart-sleep" class="telemetry-svg-v2"></svg>
+                                                    <div class="chart-tooltip" id="tooltip-sleep"></div>
                                                 </div>
-                                                <div class="bio-chart-col trend-chart">
-                                                    <svg id="chart-trend" class="telemetry-svg"></svg>
+                                            </div>
+                                        </div>
+
+                                        <!-- 24h Pulse Panel -->
+                                        <div class="bio-panel" id="bio-panel-pulse">
+                                            <div class="bio-panel-header">
+                                                <div class="bio-panel-stat">
+                                                    <span class="bio-panel-label">LATEST HEART RATE</span>
+                                                    <div class="bio-value-row">
+                                                        <span class="bio-panel-value" id="bio-pulse">--</span>
+                                                        <span class="bio-panel-unit">BPM</span>
+                                                    </div>
+                                                    <div class="bio-metrics-pills" id="bio-pulse-pills"></div>
+                                                </div>
+                                                <div class="bio-panel-info">
+                                                    <span class="bio-panel-description">24-hour hourly heart rate profile capturing circadian rest and active effort peaks.</span>
+                                                    <span class="bio-panel-updated" id="bio-updated-pulse">LAST SYNC: --</span>
+                                                </div>
+                                            </div>
+                                            <div class="bio-chart-wrapper">
+                                                <div class="bio-chart-area">
+                                                    <svg id="chart-pulse" class="telemetry-svg-v2"></svg>
+                                                    <div class="chart-tooltip" id="tooltip-pulse"></div>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                        <!-- Energy Output Panel -->
+                                        <div class="bio-panel" id="bio-panel-energy">
+                                            <div class="bio-panel-header">
+                                                <div class="bio-panel-stat">
+                                                    <span class="bio-panel-label">LATEST OUTPUT</span>
+                                                    <div class="bio-value-row">
+                                                        <span class="bio-panel-value" id="bio-energy">--</span>
+                                                        <span class="bio-panel-unit">KCAL</span>
+                                                    </div>
+                                                    <div class="bio-metrics-pills" id="bio-energy-pills"></div>
+                                                </div>
+                                                <div class="bio-panel-info">
+                                                    <span class="bio-panel-description">Total metabolic energy expenditure tracked over the past week, combining BMR and active burn.</span>
+                                                    <span class="bio-panel-updated" id="bio-updated-energy">LAST SYNC: --</span>
+                                                </div>
+                                            </div>
+                                            <div class="bio-chart-wrapper">
+                                                <div class="bio-chart-area">
+                                                    <svg id="chart-trend" class="telemetry-svg-v2"></svg>
+                                                    <div class="chart-tooltip" id="tooltip-energy"></div>
                                                 </div>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-                        </div>
+                        </section>
 
                     </div>
                 </div>
 
+                <!-- Article View -->
                 <div class="content-body-layout" id="content-body-layout" style="display: none;">
-                    <aside class="outline-container" id="outline-container" style="display: none;">
+                    <aside class="outline-container" id="outline-container" style="display: none;" aria-label="Article Outline">
                         <div class="outline-title">POST OUTLINE</div>
-                        <ul id="post-outline" class="sys-tech-tree">
-                            <!-- Populated by JS -->
-                        </ul>
+                        <ul id="post-outline" class="sys-tech-tree"></ul>
                     </aside>
 
-                    <div class="article-content fade-out" id="article-content">
-                        <!-- Injected by JS -->
+                    <div class="article-column">
+                        <details class="mobile-outline-details" id="mobile-outline-details" style="display: none;">
+                            <summary>ARTICLE OUTLINE</summary>
+                            <ul id="mobile-post-outline"></ul>
+                        </details>
+
+                        <div class="article-content fade-out" id="article-content"></div>
+
+                        <nav class="article-footer-nav" id="article-footer-nav" aria-label="Post Navigation"></nav>
                     </div>
                 </div>
             </article>
         </main>
     </div>
 
-
-    <!-- BOTTOM BAR (Static) -->
+    <!-- BOTTOM TELEMETRY BAR -->
     <footer class="sys-bar bottom">
-        <div class="sys-contact">COMM-LINK: <a href="mailto:hello@sid.com.de">HELLO@SID.COM.DE</a></div>
-        <div class="sys-copyright">&copy; 2026 SIGGE DESIGNS v6.0</div>
+        <div class="sys-bar-left">
+            <button type="button" class="sys-footer-btn" id="footer-copy-email" title="Copy hello@sid.com.de">COMM-LINK: HELLO@SID.COM.DE</button>
+            <span class="sys-footer-sep">//</span>
+            <a href="/feed.xml" target="_blank" rel="noopener noreferrer">RSS FEED</a>
+        </div>
+        <div class="sys-bar-right">
+            <span>12.97°N 77.59°E // BANGALORE</span>
+            <span class="sys-footer-sep">//</span>
+            <span>&copy; 2026 SIDDHARTH ARYA v8.0</span>
+        </div>
     </footer>
 
-    <!-- LIGHTBOX (For Zoomable Images) -->
-    <div class="sys-lightbox" id="sys-lightbox">
-        <button class="lightbox-close" id="lightbox-close">[ CLOSE_PANEL ]</button>
-        <div class="lightbox-content" id="lightbox-content">
-            <img src="" alt="Expanded View" id="lightbox-img">
-        </div>
-        <div class="lightbox-controls">
-            <button class="lightbox-btn" id="zoom-in">+</button>
-            <button class="lightbox-btn" id="zoom-out">−</button>
-            <button class="lightbox-btn" id="zoom-reset">RESET</button>
+    <!-- MOBILE BOTTOM APP NAV -->
+    <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Mobile Navigation">
+        <button type="button" class="nav-item active" id="nav-btn-home">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-icon">
+                <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                <polyline points="9 22 9 12 15 12 15 22"></polyline>
+            </svg>
+            <span class="nav-label">HOME</span>
+        </button>
+        <button type="button" class="nav-item" id="nav-btn-works">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-icon">
+                <rect x="3" y="3" width="7" height="7"></rect>
+                <rect x="14" y="3" width="7" height="7"></rect>
+                <rect x="14" y="14" width="7" height="7"></rect>
+                <rect x="3" y="14" width="7" height="7"></rect>
+            </svg>
+            <span class="nav-label">WORKS</span>
+        </button>
+        <button type="button" class="nav-item" id="nav-btn-index">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-icon">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+            <span class="nav-label">LOGS</span>
+        </button>
+        <button type="button" class="nav-item" id="nav-btn-audio">
+            <span class="nav-audio-dot" id="nav-audio-dot" aria-hidden="true"></span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="nav-icon">
+                <path d="M9 18V5l12-2v13"></path>
+                <circle cx="6" cy="18" r="3"></circle>
+                <circle cx="18" cy="16" r="3"></circle>
+            </svg>
+            <span class="nav-label">AUDIO</span>
+        </button>
+    </nav>
+
+    <!-- COMMAND PALETTE (Cmd/Ctrl + K) -->
+    <div class="cmd-palette-overlay" id="cmd-palette-overlay" role="dialog" aria-modal="true" aria-label="Command Palette">
+        <div class="cmd-palette-dialog">
+            <div class="cmd-search-row">
+                <span class="cmd-search-prefix">&gt;_</span>
+                <input type="text" class="cmd-input" id="cmd-input" placeholder="Search logs, projects, or run commands..." autocomplete="off" />
+                <button type="button" class="cmd-esc-hint" id="cmd-esc-btn">ESC</button>
+            </div>
+            <div class="cmd-results" id="cmd-results"></div>
+            <div class="cmd-footer">
+                <span>↑↓ NAVIGATE · ↵ EXECUTE</span>
+                <span>⌘K / / TOGGLE</span>
+            </div>
         </div>
     </div>
 
+    <!-- PRO LIGHTBOX -->
+    <div class="sys-lightbox" id="sys-lightbox" role="dialog" aria-modal="true" aria-label="Expanded Image Viewer">
+        <div class="lightbox-topbar">
+            <div class="lightbox-title-group">
+                <span class="lightbox-counter" id="lightbox-counter">1 / 1</span>
+                <div class="lightbox-caption" id="lightbox-caption">INSPECTOR</div>
+            </div>
+            <button type="button" class="lightbox-close" id="lightbox-close">[ ESC // CLOSE ]</button>
+        </div>
+        <div class="lightbox-content" id="lightbox-content">
+            <img src="" alt="Expanded View" id="lightbox-img" draggable="false">
+        </div>
+        <div class="lightbox-controls">
+            <button type="button" class="lightbox-btn" id="lightbox-prev" title="Previous Image (←)" aria-label="Previous Image">←</button>
+            <button type="button" class="lightbox-btn" id="zoom-out" title="Zoom Out (-)" aria-label="Zoom Out">−</button>
+            <span class="lightbox-zoom-level" id="lightbox-zoom-level">100%</span>
+            <button type="button" class="lightbox-btn" id="zoom-in" title="Zoom In (+)" aria-label="Zoom In">+</button>
+            <button type="button" class="lightbox-btn" id="zoom-fit" title="Fit to Viewport (0)">FIT</button>
+            <button type="button" class="lightbox-btn" id="zoom-actual" title="Actual Size 100%">1:1</button>
+            <button type="button" class="lightbox-btn" id="lightbox-next" title="Next Image (→)" aria-label="Next Image">→</button>
+        </div>
+    </div>
+
+    <!-- SYSTEM TOAST -->
+    <div class="sys-toast" id="sys-toast" role="status" aria-live="polite"></div>
+
     <!-- Application Logic -->
-    <script src="/assets/js/audio.js"></script>
-    <script src="/assets/js/biometrics.js"></script>
-    <script src="/assets/js/face-effect.js"></script>
-    <script src="/assets/js/projects.js"></script>
-    <script src="/assets/js/app.js"></script>
+    <script defer src="/assets/js/audio.js"></script>
+    <script defer src="/assets/js/biometrics.js"></script>
+    <script defer src="/assets/js/face-effect.js"></script>
+    <script defer src="/assets/js/projects.js"></script>
+    <script defer src="/assets/js/palette.js"></script>
+    <script defer src="/assets/js/app.js"></script>
 </body>
 
 </html>

@@ -1,6 +1,6 @@
 /* =========================================================================
    _layout.css
-   Top-level shell: body, top/bottom bars, dashboard wrapper
+   Top-level shell: body, top/bottom telemetry bars, dashboard wrapper
    ========================================================================= */
 
 /* ---- Body ---- */
@@ -11,12 +11,14 @@ body.system-dashboard {
     font-size: var(--text-sm);
     line-height: var(--lh-base);
     height: 100vh;
+    height: 100dvh;
     overflow: hidden;
     display: flex;
     flex-direction: column;
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* ---- Static bars (top + bottom) ---- */
+/* ---- Static telemetry bars (top + bottom) ---- */
 .sys-bar {
     display: flex;
     align-items: center;
@@ -25,9 +27,10 @@ body.system-dashboard {
     background-color: var(--sys-bg);
     font-family: var(--font-mono);
     color: var(--sys-text-muted);
-    letter-spacing: 0.15em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
     z-index: 100;
+    flex-shrink: 0;
 }
 
 .sys-bar.top {
@@ -40,17 +43,131 @@ body.system-dashboard {
 .sys-bar.bottom {
     height: var(--bot-bar-h);
     border-top: 1px solid var(--sys-border);
-    font-size: var(--text-xs);
+    font-size: 0.68rem;
 }
 
-.sys-bar a {
+.sys-bar-left,
+.sys-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.sys-brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: none;
+    border: none;
+    padding: 4px 6px;
+    margin-left: -6px;
+    color: var(--sys-text-bright);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.sys-brand:hover {
+    color: var(--sys-accent);
+    background-color: var(--sys-accent-dim);
+}
+
+.status-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: var(--sys-accent-good);
+    box-shadow: 0 0 8px var(--sys-accent-good);
+    animation: statusPulse 2.4s ease-in-out infinite;
+    flex-shrink: 0;
+}
+
+@keyframes statusPulse {
+    0%, 100% {
+        opacity: 0.55;
+        transform: scale(0.95);
+    }
+    50% {
+        opacity: 1;
+        transform: scale(1.1);
+    }
+}
+
+.sys-status-pill {
+    color: var(--sys-text-muted);
+    font-size: 0.66rem;
+    letter-spacing: 0.1em;
+    padding-left: 12px;
+    border-left: 1px solid var(--sys-border);
+}
+
+.sys-clock {
+    color: var(--sys-text-main);
+    font-size: 0.68rem;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.08em;
+}
+
+.sys-top-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--sys-panel);
+    border: 1px solid var(--sys-border);
+    color: var(--sys-text-main);
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    font-weight: 500;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.sys-top-btn:hover {
+    color: var(--sys-accent);
+    border-color: var(--sys-accent);
+    background: var(--sys-accent-dim);
+}
+
+.sys-top-btn kbd {
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    padding: 1px 4px;
+    border: 1px solid var(--sys-border-strong);
+    border-radius: 2px;
+    color: var(--sys-text-bright);
+    background: var(--sys-bg);
+}
+
+.sys-bar a,
+.sys-footer-btn {
     color: var(--sys-text-muted);
     text-decoration: none;
+    background: none;
+    border: none;
+    font-family: var(--font-mono);
+    font-size: inherit;
+    letter-spacing: inherit;
+    text-transform: inherit;
+    cursor: pointer;
     transition: color 0.2s;
 }
 
-.sys-bar a:hover {
+.sys-bar a:hover,
+.sys-footer-btn:hover {
     color: var(--sys-accent);
+}
+
+.sys-footer-sep {
+    color: var(--sys-border-strong);
 }
 
 /* ---- Dashboard wrapper ---- */
@@ -60,10 +177,11 @@ body.system-dashboard {
     overflow: hidden;
     position: relative;
     height: calc(100vh - var(--top-bar-h) - var(--bot-bar-h));
+    height: calc(100dvh - var(--top-bar-h) - var(--bot-bar-h));
 }
 
 /* =========================================================================
-   Global Scrollbar Theme (Retro / Dark)
+   Global Scrollbar Theme
    ========================================================================= */
 ::-webkit-scrollbar {
     width: 6px;
@@ -75,17 +193,25 @@ body.system-dashboard {
 }
 
 ::-webkit-scrollbar-thumb {
-    background: var(--sys-border);
+    background: var(--sys-border-strong);
     border-radius: 4px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-    background: var(--sys-accent-alt);
-    box-shadow: 0 0 10px var(--sys-accent-alt);
+    background: var(--sys-accent);
 }
 
-/* For Firefox */
 * {
     scrollbar-width: thin;
-    scrollbar-color: var(--sys-border) var(--sys-bg);
+    scrollbar-color: var(--sys-border-strong) var(--sys-bg);
+}
+
+.mobile-bottom-nav {
+    display: none;
+}
+
+@media (max-width: 1120px) {
+    .sys-status-pill {
+        display: none;
+    }
 }

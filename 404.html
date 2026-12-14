@@ -1,16 +1,27 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
     <meta charset="utf-8">
     <title>Siddharth Arya | Redirecting...</title>
+    <style>
+        body {
+            background: #04060b;
+            color: #c2ccd8;
+            font-family: ui-monospace, SFMono-Regular, monospace;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+        }
+        a {
+            color: #38bdf8;
+        }
+    </style>
     <script type="text/javascript">
-        // Single Page Apps for GitHub Pages
-        // https://github.com/rafgraph/spa-github-pages
-        // This script takes the current url and converts the path and query string into just a query string, 
-        // then redirects the browser to the new url with only a query string and hash fragment.
+        // Single Page Apps for GitHub Pages (fallback for unknown deep routes)
         var pathSegmentsToKeep = 0;
-
         var l = window.location;
         l.replace(
             l.protocol + '//' + l.hostname + (l.port ? ':' + l.port : '') +
@@ -23,6 +34,9 @@
 </head>
 
 <body>
+    <noscript>
+        <p>Route not found. Return to <a href="/">sid.com.de</a>.</p>
+    </noscript>
 </body>
 
 </html>

@@ -1,34 +1,92 @@
 /* =========================================================================
    _outline.css
-   In-page outline navigator (rendered in a sticky column beside the article)
+   In-page outline navigator (desktop sticky column + mobile collapsible TOC)
    ========================================================================= */
 
 #outline-container {
-    width: 250px;
+    width: 240px;
     flex-shrink: 0;
     position: sticky;
-    top: 0;
-    padding-right: 40px;
-    margin-top: 40px;
+    top: 12px;
+    padding-right: 32px;
+    margin-top: 12px;
 }
 
 .outline-title {
     font-family: var(--font-mono);
     color: var(--sys-text-muted);
     font-size: var(--text-xs);
-    /* Keeping title at text-xs to maintain hierarchy as a secondary label */
-    font-weight: 500;
-    letter-spacing: 0.15em;
+    font-weight: 600;
+    letter-spacing: 0.14em;
     text-transform: uppercase;
     margin-bottom: 12px;
-    opacity: 0.6;
 }
 
-#post-outline .folder-item {
-    font-size: var(--text-base);
-    padding: 2px 8px;
+#post-outline .outline-link {
+    font-size: 0.88rem;
+    padding: 5px 10px;
+    border-left: 2px solid var(--sys-border);
+    border-radius: 0 3px 3px 0;
+    color: var(--sys-text-muted);
+    transition: color 0.18s, border-color 0.18s, background-color 0.18s;
+}
+
+#post-outline .outline-link:hover {
+    color: var(--sys-text-bright);
+    background: var(--sys-surface-hover);
+}
+
+#post-outline .outline-link.active {
+    color: var(--sys-accent);
+    border-left-color: var(--sys-accent);
+    background: var(--sys-accent-dim);
+    font-weight: 600;
 }
 
 #post-outline .folder-name-inner {
-    font-weight: 400;
+    font-weight: inherit;
+}
+
+/* Mobile inline collapsible outline */
+.mobile-outline-details {
+    display: none;
+    margin-bottom: 24px;
+    border: 1px solid var(--sys-border);
+    border-radius: 4px;
+    background: var(--sys-panel);
+}
+
+.mobile-outline-details summary {
+    padding: 10px 14px;
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--sys-accent);
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.mobile-outline-details summary::after {
+    content: '+';
+    font-size: 1rem;
+}
+
+.mobile-outline-details[open] summary::after {
+    content: '−';
+}
+
+.mobile-outline-details ul {
+    list-style: none;
+    padding: 0 14px 12px 14px;
+    border-top: 1px solid var(--sys-border);
+}
+
+.mobile-outline-details .outline-link {
+    padding: 6px 8px;
+    font-size: 0.88rem;
 }

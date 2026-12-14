@@ -1,60 +1,99 @@
 /* =========================================================================
    _variables.css
-   Design tokens — palette, typography, layout dimensions
+   Design tokens — Dual Theme (Stealth Void Dark + Braun Archival Paper)
    ========================================================================= */
 
-:root {
-    /* --- Palette --- */
-    --sys-bg: #030407;
-    /* Very dark, almost-black blue */
-    --sys-panel: #070a10;
-    /* Slightly lighter for panels  */
-    --sys-border: #1a2233;
-    /* Subtle grid lines            */
+:root,
+:root[data-theme="dark"] {
+    /* --- Stealth Void Palette --- */
+    --sys-bg: #04060b;
+    --sys-panel: #090d16;
+    --sys-panel-elevated: #0f1624;
+    --sys-surface-hover: rgba(148, 163, 184, 0.08);
+    --sys-border: #1b2538;
+    --sys-border-strong: #2b3a55;
 
-    --sys-text-bright: #c0c5ca;
-    /* Slate 400 — Muted off-white */
-    --sys-text-main: #aab0b8;
-    /* Slate 500 — Low contrast grey */
-    --sys-text-muted: #6e7d93;
-    /* Slate 600 — Deep grey */
+    --sys-text-bright: #eef2f6;
+    --sys-text-main: #c2ccd8;
+    --sys-text-muted: #7f90a8;
+    --sys-text-dim: #55657d;
 
-    /* Accents (Shifted to 500/600 for a more subdued, 'stealth' look) */
-    --sys-accent: #0ea5e9;
-    /* Sky 500 — Duller blue */
-    --sys-accent-dim: rgba(14, 165, 233, 0.08);
-    --sys-accent-alt: #6366f1;
-    /* Indigo 500 — Duller indigo */
+    /* Accents */
+    --sys-accent: #38bdf8;
+    --sys-accent-dim: rgba(56, 189, 248, 0.12);
+    --sys-accent-alt: #818cf8;
+    --sys-accent-alt-dim: rgba(129, 140, 248, 0.12);
 
-    /* Semantic Accents (Subdued) */
-    --sys-accent-warn: #d97706;
-    /* Orange 600 */
-    --sys-accent-crit: #dc2626;
-    /* Red 600 */
-    --sys-accent-good: #16a34a;
-    /* Green 600 */
+    /* Semantic Accents */
+    --sys-accent-warn: #f59e0b;
+    --sys-accent-crit: #f43f5e;
+    --sys-accent-good: #10b981;
+    --sys-accent-violet: #c084fc;
+
+    /* Surfaces & Effects */
+    --sys-header-glass: rgba(4, 6, 11, 0.88);
+    --sys-modal-backdrop: rgba(2, 4, 9, 0.82);
+    --sys-chart-bg: linear-gradient(180deg, rgba(0, 0, 0, 0.35), rgba(0, 0, 0, 0.55));
+    --sys-tooltip-bg: rgba(9, 13, 22, 0.96);
+    --sys-code-bg: #070b13;
+    --sys-shadow: 0 8px 30px rgba(0, 0, 0, 0.55);
 
     /* --- Typography --- */
-    --font-display: 'Anaheim', sans-serif;
-    --font-body: 'Anaheim', sans-serif;
-    --font-mono: 'JetBrains Mono', monospace;
+    --font-display: 'Anaheim', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: 'Anaheim', -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
     /* Type Scale */
-    --text-xs: 0.7rem;
-    --text-sm: 0.85rem;
-    --text-base: 1rem;
-    --text-md: 1.15rem;
+    --text-xs: 0.72rem;
+    --text-sm: 0.875rem;
+    --text-base: 1.02rem;
+    --text-md: 1.18rem;
     --text-lg: 1.5rem;
-    --text-xl: 2.5rem;
-    --text-xxl: 3.5rem;
+    --text-xl: 2.35rem;
+    --text-xxl: 3.25rem;
 
     /* Line Heights */
-    --lh-tight: 1.1;
+    --lh-tight: 1.15;
     --lh-base: 1.6;
-    --lh-article: 1.8;
+    --lh-article: 1.78;
 
     /* --- Layout --- */
-    --top-bar-h: 36px;
-    --bot-bar-h: 30px;
-    --sidebar-w: 320px;
+    --top-bar-h: 40px;
+    --bot-bar-h: 32px;
+    --sidebar-w: 310px;
+}
+
+:root[data-theme="light"] {
+    /* --- Braun Archival Paper Palette --- */
+    --sys-bg: #f3f2ed;
+    --sys-panel: #faf9f5;
+    --sys-panel-elevated: #eae8e0;
+    --sys-surface-hover: rgba(15, 23, 42, 0.05);
+    --sys-border: #d5d2c6;
+    --sys-border-strong: #b6b2a3;
+
+    --sys-text-bright: #111827;
+    --sys-text-main: #2c3545;
+    --sys-text-muted: #5b6677;
+    --sys-text-dim: #7f8a9a;
+
+    /* Accents */
+    --sys-accent: #0284c7;
+    --sys-accent-dim: rgba(2, 132, 199, 0.10);
+    --sys-accent-alt: #4f46e5;
+    --sys-accent-alt-dim: rgba(79, 70, 229, 0.10);
+
+    /* Semantic Accents */
+    --sys-accent-warn: #d97706;
+    --sys-accent-crit: #e11d48;
+    --sys-accent-good: #059669;
+    --sys-accent-violet: #9333ea;
+
+    /* Surfaces & Effects */
+    --sys-header-glass: rgba(243, 242, 237, 0.90);
+    --sys-modal-backdrop: rgba(17, 24, 39, 0.55);
+    --sys-chart-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.6), rgba(234, 232, 224, 0.55));
+    --sys-tooltip-bg: rgba(250, 249, 245, 0.98);
+    --sys-code-bg: #eceae2;
+    --sys-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
 }

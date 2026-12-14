@@ -1,6 +1,6 @@
 name: Generate and Publish Data
 
-# This workflow runs whenever you push changes to the main branch
+# Runs whenever changes are pushed to main
 on:
   push:
     branches:
@@ -10,8 +10,8 @@ jobs:
   update-data:
     runs-on: ubuntu-latest
     permissions:
-      contents: write # Needed to commit changes back
-      
+      contents: write # Needed to commit build artifacts back
+
     steps:
       - name: Checkout Repository
         uses: actions/checkout@v4
@@ -19,21 +19,21 @@ jobs:
       - name: Setup Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
+          python-version: '3.12'
 
       - name: Run Build Script
         run: python build.py
 
-      - name: Commit Generated data.js
+      - name: Commit Generated Build Artifacts
         run: |
           git config --global user.name 'github-actions[bot]'
           git config --global user.email 'github-actions[bot]@users.noreply.github.com'
-          git add assets/js/data.js
-          
-          # Only commit if data.js actually changed
+          git add -A
+
           if git diff --staged --quiet; then
-            echo "No changes to data.js"
+            echo "No changes to build artifacts"
           else
-            git commit -m "Auto-generate data.js from modified content"
+            git commit -m "Auto-build site artifacts [skip ci]"
+            git pull --rebase origin main
             git push
           fi

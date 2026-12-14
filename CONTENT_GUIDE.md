@@ -1,62 +1,48 @@
 # 🛸 U.S.S. SIDDHARTH // PUBLISHING GUIDE
 
-This project uses a filesystem-based Markdown workflow. To add content, simply add files to the folders and push to GitHub.
+This project uses a filesystem-based Markdown workflow compiled by `build.py`.
 
 ## 🚀 How to Add New Posts
 
-1.  **Navigate to the content folder**: Choose the appropriate category (e.g., `content/Design Projects/Interfaces`).
-2.  **Create a new file**: Name it something like `my-new-project.md`.
-3.  **Add Frontmatter**: Every file *must* start with this block:
-    ```markdown
-    ---
-    id: unique-id-123
-    title: My Project Title
-    date: 2026-02-25
-    summary: A short blurb for the search index.
-    ---
-    ```
-4.  **Write your content**: Use standard Markdown below the second `---`.
+1. **Navigate to the content folder**: Choose a collection folder (e.g., `content/Design Projects/Interfaces`).
+2. **Create a new file**: Name it something like `my-new-project.md`.
+3. **Add Frontmatter**: Every file starts with YAML-style metadata:
+   ```markdown
+   ---
+   title: "My Project Title"
+   date: 2026-03-10
+   summary: "A short blurb for the search index, RSS feed, and OpenGraph cards."
+   slug: sign/my-project
+   tags: Service Design, Prototyping, Research
+   hero: /assets/images/posts/my-project/cover.webp
+   ---
+   ```
+   - `tags` *(optional)*: Comma-separated tags (defaults to the collection name if omitted).
+   - `hero` *(optional)*: Custom social preview/thumbnail image path (defaults to the first image in the post, or `/assets/images/dithered-sid.PNG`).
+4. **Write your content**: Use standard Markdown below the second `---`.
 
 ## 📂 Structure & Organization
-*   **Collections**: The first folder level (e.g., `Design`) becomes the main header in the sidebar.
-*   **Sub-Collections**: The second folder level (e.g., `Humanist Funerals in Sweden`) becomes the indented category header.
-*   **Images**: Organise images into subfolders within `assets/images/posts/` named after the post's slug or ID.
-    *   **Folder**: `assets/images/posts/[post-id-or-slug]/`
-    *   **Linking**: Use **absolute paths** (starting with `/`) in Markdown:
-        `![Alt Text](/assets/images/posts/my-post-id/image.jpg)`
-    *   **Benefit**: This prevents file name conflicts and keeps the assets directory clean.
+* **Collections**: The first folder level becomes the main header in the sidebar.
+* **Sub-Collections**: The second folder level becomes the indented category header.
+* **Images**: Store post assets inside `assets/images/posts/[post-slug]/` and reference them with root-relative paths:
+  `![Caption text](/assets/images/posts/my-post/image.webp)`
 
-## ✍️ Formatting Tips
+## ✍️ Formatting & Media Features
+* **Automatic Image Captions & Lightbox**: Every image is rendered inside a `<figure>` with its `alt` text as `<figcaption>`, and clicking any image opens the interactive pan/wheel-zoom inspector.
+* **Automatic Diptych Grids**: Placing two or more images on adjacent lines with no intervening text automatically lays them out in a responsive side-by-side grid.
+* **Custom Image Attributes**:
+  ```markdown
+  ![Alt Text](/path/to/image.webp){size=medium layout=right zoomable}
+  ```
+  - `size`: `small`, `medium`, `large`, `full`
+  - `layout`: `left`, `right`, `center`
+  - `zoomable`: Adds an explicit `[ + INSPECT HIGH-RES ]` badge.
+* **Mermaid.js Diagrams**: Supported via ```` ```mermaid ```` code fences and lazy-loaded only on posts that contain diagrams.
 
-### 📊 Mermaid.js Diagrams
-Create live flowcharts by using `mermaid` code blocks:
-~~~markdown
-```mermaid
-graph LR;
-    A[Concept] --> B[Design];
-    B --> C[Implementation];
-```
-~~~
-
-### ✨ Typography
-*   Use `### Header` for section titles within articles (matches the LCARS dashboard style).
-*   Use **bold** for emphasis on techno-optimist keywords.
-
-### 🖼️ Advanced Images
-You can now define parameters for images like size, layout, and zoomability directly in Markdown:
-
-```markdown
-![Alt Text](/path/to/image.jpg){size=medium layout=right zoomable}
-```
-
-*   **Parameters**:
-    *   `size`: `small`, `medium`, `large`, `full`
-    *   `layout`: `left`, `right`, `center`
-    *   `zoomable`: Include this to enable the click-to-zoom lightbox effect.
-*   **Examples**:
-    *   `{size=small layout=left}` - Small image floating on the left.
-    *   `{size=full zoomable}` - Full-width zoomable image.
-
-## 🛠️ Deployment Logic
-*   **Locally**: Run `python build.py` to refresh the site immediately while you are editing.
-*   **Live**: Just `git push`. A GitHub Action will automatically run the build script and update your dashboard live on the web!
+## 🛠️ Build & Deployment
+* **Locally**: Run `python build.py` (or `npm run dev`) to regenerate:
+  - `assets/js/data.js` (posts + word counts + reading times + tags)
+  - `assets/css/bundle.css` (bundled CSS partials from `assets/css/styles.css`)
+  - `<slug>/index.html` (pre-rendered HTTP 200 static routes with OpenGraph, Twitter Cards, canonical URLs, JSON-LD, and `<noscript>` article content)
+  - `sitemap.xml` & `feed.xml` (RSS 2.0)
+* **Live**: Push to `main`. GitHub Actions runs `build.py` and commits updated artifacts automatically.

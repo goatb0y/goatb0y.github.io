@@ -1,18 +1,13 @@
 /* =========================================================================
    _home.css
-   Home view: bento grid layout and all individual widget styles
-   (dossier, logs, audio, biometrics)
+   Home view: bento grid layout, dossier, field logs, quantified self
    ========================================================================= */
 
-/* =========================================================================
-   Home view wrapper
-   ========================================================================= */
 .sys-home-view {
     display: none;
-    /* Toggled by JS */
     width: 100%;
-    height: 100%;
-    transition: opacity 0.3s ease;
+    min-height: 100%;
+    transition: opacity 0.25s ease;
     opacity: 1;
 }
 
@@ -21,32 +16,26 @@
 }
 
 /* =========================================================================
-   Bento grid
-   Layout:
-     col 1 — flexible left panel
-     col 2 — flexible right panel
-     row 1 — dossier banner (spans both cols)
-     rest  — logs (left) | audio + biometrics (right stack)
+   Bento grid (scroll-safe on all laptop/desktop viewports)
    ========================================================================= */
 .home-grid {
     display: grid;
     grid-template-columns: 1fr;
-    grid-template-rows: auto 1fr;
+    grid-template-rows: auto auto;
     grid-template-areas:
         "dossier"
         "logs";
     gap: 20px;
     padding: 20px;
-    background-color: var(--sys-bg);
-    height: 100%;
-    overflow: hidden;
-    /* Contain scrolling to internal widgets */
+    max-width: 1360px;
+    margin: 0 auto;
+    min-height: 100%;
+    height: auto;
+    align-content: start;
 }
 
-/* Grid area assignments */
 .bento-dossier {
     grid-area: dossier;
-    min-height: 220px;
 }
 
 .bento-dossier .bento-content {
@@ -55,7 +44,7 @@
 
 .bento-logs {
     grid-area: logs;
-    min-height: 500px;
+    min-height: 460px;
 }
 
 /* =========================================================================
@@ -69,9 +58,8 @@
     padding: 24px;
     border: 1px solid var(--sys-border);
     overflow: hidden;
-    /* Prevent content spill */
-    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease;
+    box-shadow: var(--sys-shadow);
 }
 
 /* Corner Accents */
@@ -80,8 +68,8 @@
     position: absolute;
     top: -1px;
     left: -1px;
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
     border-top: 2px solid var(--widget-color);
     border-left: 2px solid var(--widget-color);
     z-index: 5;
@@ -93,30 +81,26 @@
     position: absolute;
     bottom: -1px;
     right: -1px;
-    width: 15px;
-    height: 15px;
+    width: 14px;
+    height: 14px;
     border-bottom: 2px solid var(--widget-color);
     border-right: 2px solid var(--widget-color);
     z-index: 5;
     pointer-events: none;
 }
 
-/* Subtle panel texture */
 .bento-widget .bento-texture {
     position: absolute;
     inset: 0;
-    background-image: radial-gradient(var(--sys-border) 0.5px, transparent 0.5px);
+    background-image: radial-gradient(var(--sys-border-strong) 0.6px, transparent 0.6px);
     background-size: 20px 20px;
-    opacity: 0.05;
+    opacity: 0.16;
     pointer-events: none;
     z-index: 0;
 }
 
 .bento-widget:hover {
-    border-color: var(--widget-color);
-    background-color: rgba(7, 10, 16, 0.9);
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5),
-        inset 0 0 15px var(--sys-accent-dim);
+    border-color: var(--sys-border-strong);
 }
 
 /* Widget header row */
@@ -124,7 +108,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 20px;
+    gap: 16px;
+    margin-bottom: 18px;
     z-index: 2;
     position: relative;
     flex-shrink: 0;
@@ -135,49 +120,68 @@
 .bento-title-wrapper {
     display: flex;
     align-items: center;
+    flex-wrap: wrap;
     gap: 12px;
+    min-width: 0;
+    flex-grow: 1;
 }
 
 .bento-id {
     color: var(--widget-color);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
-    font-weight: bold;
+    font-weight: 700;
     letter-spacing: 0.1em;
-    padding: 2px 6px;
+    padding: 2px 7px;
     border: 1px solid var(--widget-color);
     border-radius: 2px;
+    flex-shrink: 0;
 }
 
 .bento-title {
     color: var(--sys-text-bright);
     font-family: var(--font-display);
     font-weight: 700;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.06em;
     font-size: var(--text-sm);
     text-transform: uppercase;
 }
 
+.bento-header-meta {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+}
+
+.bento-location-badge {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.1em;
+    color: var(--sys-accent-good);
+    background: rgba(16, 185, 129, 0.08);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    padding: 3px 8px;
+    border-radius: 2px;
+    text-transform: uppercase;
+}
+
 .bento-status-light {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
     border-radius: 50%;
     background-color: var(--widget-color);
     box-shadow: 0 0 8px var(--widget-color);
-    animation: pulse 2s infinite;
+    animation: pulse 2.2s infinite;
+    flex-shrink: 0;
 }
 
 @keyframes pulse {
-    0% {
-        opacity: 0.4;
+    0%, 100% {
+        opacity: 0.45;
     }
-
     50% {
         opacity: 1;
-    }
-
-    100% {
-        opacity: 0.4;
     }
 }
 
@@ -187,29 +191,122 @@
     flex-direction: column;
     z-index: 2;
     position: relative;
-    overflow-y: auto;
-    overflow-x: hidden;
-    padding-right: 5px;
-    /* Space for scrollbar */
 }
 
 /* =========================================================================
-   Dossier widget (full-width banner)
+   Dossier widget
    ========================================================================= */
 .dossier-layout {
     flex-direction: row;
-    align-items: flex-start;
-    gap: 30px;
+    align-items: center;
+    gap: 28px;
+}
+
+.home-profile-pic {
+    width: 164px;
+    height: 164px;
+    border: 1px solid var(--sys-border-strong);
+    flex-shrink: 0;
+    position: relative;
+    background-color: var(--sys-bg);
+    padding: 4px;
+    overflow: hidden;
+    box-shadow: 0 0 28px -12px var(--widget-color);
+}
+
+.home-profile-pic::before,
+.home-profile-pic::after {
+    content: '';
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    pointer-events: none;
+    z-index: 3;
+}
+
+.home-profile-pic::before {
+    top: 4px;
+    left: 4px;
+    border-top: 1.5px solid var(--sys-accent);
+    border-left: 1.5px solid var(--sys-accent);
+}
+
+.home-profile-pic::after {
+    bottom: 4px;
+    right: 4px;
+    border-bottom: 1.5px solid var(--sys-accent);
+    border-right: 1.5px solid var(--sys-accent);
+}
+
+.home-intro-text {
+    flex-grow: 1;
+    min-width: 0;
+}
+
+.home-intro-text h1 {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    font-weight: 700;
+    color: var(--sys-text-bright);
+    margin-bottom: 4px;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+}
+
+.home-intro-text .role {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-weight: 600;
+    color: var(--widget-color);
+    margin-bottom: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+.home-intro-text .bio {
+    font-size: var(--text-base);
+    margin-bottom: 10px;
+    line-height: 1.6;
+    color: var(--sys-text-main);
+    max-width: 560px;
+}
+
+.home-intro-text .bio-availability {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--sys-accent-good);
+    letter-spacing: 0.04em;
+    margin-bottom: 14px;
+    line-height: 1.5;
+    max-width: 560px;
+}
+
+.dossier-domains {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+
+.domain-chip {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--sys-text-muted);
+    background: var(--sys-bg);
+    border: 1px solid var(--sys-border);
+    padding: 3px 8px;
+    border-radius: 2px;
 }
 
 .dossier-stats {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    gap: 14px;
+    gap: 12px;
     border-left: 1px solid var(--sys-border);
-    padding-left: 30px;
-    min-width: 200px;
+    padding-left: 26px;
+    min-width: 245px;
     flex-shrink: 0;
     align-self: stretch;
 }
@@ -217,167 +314,126 @@
 .dossier-stat {
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
 }
 
 .ds-label {
     font-family: var(--font-mono);
-    font-size: var(--text-xs);
+    font-size: 0.64rem;
     color: var(--sys-text-muted);
-    letter-spacing: 0.1em;
+    letter-spacing: 0.12em;
     text-transform: uppercase;
 }
 
-.ds-value {
-    font-family: var(--font-display);
-    font-size: var(--text-sm);
-    font-weight: 600;
-    color: var(--sys-text-bright);
-    letter-spacing: 0.02em;
-}
-
-.ds-online {
-    color: var(--sys-accent-good);
-    text-shadow: 0 0 8px var(--sys-accent-good);
+.ds-action-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .ds-button {
     display: inline-flex;
     align-items: center;
+    justify-content: center;
+    gap: 6px;
     color: var(--widget-color);
     font-family: var(--font-mono);
     font-size: var(--text-xs);
     font-weight: 500;
     text-decoration: none;
-    letter-spacing: 0.05em;
-    padding: 8px 16px;
+    letter-spacing: 0.06em;
+    padding: 7px 13px;
     border: 1px solid var(--widget-color);
     border-radius: 2px;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.2s ease;
     background: transparent;
-    margin-top: 4px;
+    cursor: pointer;
     width: fit-content;
 }
 
 .ds-button:hover {
     background-color: var(--widget-color);
     color: var(--sys-bg);
-    box-shadow: 0 0 15px -3px var(--widget-color);
+    box-shadow: 0 0 14px -4px var(--widget-color);
 }
 
-/* =========================================================================
-   Profile picture (dossier / intro)
-   ========================================================================= */
-.home-profile-pic {
-    width: 160px;
-    height: 160px;
-    border: 1px solid var(--sys-border);
-    flex-shrink: 0;
-    position: relative;
-    background-color: var(--sys-bg);
-    padding: 4px;
-    overflow: hidden;
-    box-shadow: 0 0 25px -10px var(--widget-color);
-}
-
-.home-profile-pic::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border: 1px solid var(--widget-color);
-    opacity: 0.3;
-    pointer-events: none;
-}
-
-.home-profile-pic img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: grayscale(0.2) contrast(1.1);
-}
-
-/* Intro text */
-.home-intro-text h1 {
-    font-family: var(--font-display);
-    font-size: var(--text-xl);
-    font-weight: 700;
-    color: var(--sys-text-bright);
-    margin-bottom: 2px;
-    letter-spacing: -0.02em;
-    line-height: 1;
-}
-
-.home-intro-text .role {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    font-weight: 500;
-    color: var(--widget-color);
-    margin-bottom: 8px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
-}
-
-.home-intro-text .bio {
-    font-size: var(--text-base);
-    margin-bottom: 12px;
-    line-height: 1.6;
+.ds-copy-btn {
+    padding: 7px 10px;
+    border-color: var(--sys-border-strong);
     color: var(--sys-text-main);
-    max-width: 480px;
 }
 
-
+.ds-copy-btn:hover {
+    border-color: var(--widget-color);
+    background-color: var(--sys-accent-dim);
+    color: var(--widget-color);
+    box-shadow: none;
+}
 
 /* =========================================================================
-   Logs / posts list widget
+   Field Logs list widget
    ========================================================================= */
 .posts-list {
     display: flex;
     flex-direction: column;
+    gap: 12px;
     flex-grow: 1;
 }
 
-/* Shared list item styles (used in both the bento logs and posts grid) */
 .recent-post-item {
     background: var(--sys-bg);
-    padding: 14px 16px;
-    border: 1px solid transparent;
-    border-bottom: 1px solid var(--sys-border);
-    transition: all 0.2s;
-    display: block;
+    padding: 16px 18px;
+    border: 1px solid var(--sys-border);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
     text-decoration: none;
     position: relative;
-    border-radius: 2px;
+    border-radius: 3px;
 }
 
 .recent-post-item:hover {
-    background: rgba(99, 102, 241, 0.06);
-    /* Indigo-ish bg */
+    background: var(--sys-accent-alt-dim);
     border-color: var(--sys-accent-alt);
+    transform: translateY(-1px);
 }
 
-.recent-post-item:last-child {
-    border-bottom: 1px solid transparent;
-}
-
-.recent-post-item:last-child:hover {
-    border-bottom-color: var(--sys-accent-alt);
+.rp-body {
+    flex-grow: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
 }
 
 .rp-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
     font-family: var(--font-mono);
-    font-size: var(--text-xs);
+    font-size: 0.68rem;
     font-weight: 500;
     color: var(--sys-text-muted);
-    margin-bottom: 8px;
-    letter-spacing: 0.1em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
+}
+
+.rp-reading-time {
+    color: var(--sys-accent);
+    background: var(--sys-accent-dim);
+    padding: 1px 6px;
+    border-radius: 2px;
 }
 
 .rp-title {
     font-family: var(--font-display);
     font-size: var(--text-md);
-    font-weight: 600;
+    font-weight: 700;
     color: var(--sys-text-bright);
+    line-height: 1.3;
     transition: color 0.2s;
 }
 
@@ -385,150 +441,72 @@
     color: var(--sys-accent-alt);
 }
 
-/* Posts grid (archive / database view) */
-.posts-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
-    gap: 1px;
-    background-color: var(--sys-border);
-}
-
-/* =========================================================================
-   Audio widget
-   ========================================================================= */
-.audio-track-info {
-    display: flex;
-    align-items: center;
-    margin-bottom: 15px;
-    flex-shrink: 0;
-}
-
-.audio-album-art {
-    width: 60px;
-    height: 60px;
-    background-color: rgba(148, 163, 184, 0.05);
-    border-radius: 4px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-right: 15px;
-    color: var(--widget-color);
-    border: 1px solid var(--widget-color);
-    box-shadow: 0 0 8px -2px var(--widget-color);
-}
-
-.audio-album-art .sys-icon {
-    width: 32px;
-    height: 32px;
-}
-
-.audio-details {
-    flex-grow: 1;
-}
-
-.audio-track-info {
-    display: flex;
-    align-items: center;
-    margin-bottom: 15px;
-    flex-shrink: 0;
-}
-
-.audio-status {
-    font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    font-weight: 500;
-    color: var(--widget-color);
-    letter-spacing: 0.1em;
-    margin-bottom: 4px;
-    text-transform: uppercase;
-}
-
-.audio-title {
-    font-size: 1.1rem;
-    color: var(--sys-text-bright);
-    font-weight: bold;
-    margin-bottom: 2px;
-}
-
-.audio-artist {
-    font-size: 0.9rem;
-    color: var(--sys-text-muted);
-}
-
-/* Progress bar */
-.audio-progress {
-    margin-bottom: 15px;
-    margin-top: auto;
-}
-
-.progress-bar-bg {
-    height: 3px;
-    background-color: var(--sys-border);
-    border-radius: 2px;
+.rp-summary {
+    font-size: var(--text-sm);
+    color: var(--sys-text-main);
+    line-height: 1.5;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
     overflow: hidden;
-    margin-bottom: 8px;
 }
 
-.progress-bar-fill {
-    height: 100%;
-    background-color: var(--widget-color);
-    box-shadow: 0 0 6px 1px var(--widget-color);
-    border-radius: 2px;
-}
-
-.progress-time {
+.rp-tags {
     display: flex;
-    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 2px;
+}
+
+.rp-tag {
     font-family: var(--font-mono);
-    font-size: var(--text-xs);
-    color: var(--sys-text-muted);
-}
-
-/* Playback controls */
-.audio-controls {
-    display: flex;
-    justify-content: center;
-    gap: 12px;
-    margin-top: auto;
-    padding-top: 12px;
-    flex-shrink: 0;
-}
-
-.audio-controls .sys-action-btn {
-    width: 40px;
-    height: 40px;
-    border-radius: 2px;
+    font-size: 0.6rem;
     color: var(--sys-text-muted);
     border: 1px solid var(--sys-border);
-    background: none;
+    padding: 1px 6px;
+    border-radius: 2px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.rp-aside {
     display: flex;
     align-items: center;
-    justify-content: center;
-    cursor: pointer;
-    transition: all 0.2s;
+    gap: 14px;
+    flex-shrink: 0;
 }
 
-.audio-controls .sys-action-btn svg {
-    width: 16px;
-    height: 16px;
-}
-
-.audio-controls .sys-action-btn:hover {
-    color: var(--widget-color);
-    border-color: var(--widget-color);
-    box-shadow: 0 0 8px -2px var(--widget-color);
-}
-
-.audio-controls .play-btn {
-    width: 50px;
-    height: 50px;
+.rp-thumb {
+    width: 112px;
+    height: 76px;
     border-radius: 2px;
-    background-color: transparent;
-    color: var(--widget-color);
-    border: 1px solid var(--widget-color);
-    box-shadow:
-        0 0 10px -3px var(--widget-color),
-        inset 0 0 20px -10px var(--widget-color);
+    overflow: hidden;
+    border: 1px solid var(--sys-border);
+    background: var(--sys-panel);
+}
+
+.rp-thumb img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.3s ease;
+}
+
+.recent-post-item:hover .rp-thumb img {
+    transform: scale(1.06);
+}
+
+.rp-arrow {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--sys-text-muted);
+    transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.recent-post-item:hover .rp-arrow {
+    color: var(--sys-accent-alt);
+    transform: translateX(4px);
 }
 
 /* =========================================================================
@@ -537,117 +515,279 @@
 .biometrics-widget {
     display: flex;
     flex-direction: column;
-    gap: 24px;
-    align-items: stretch;
-}
-
-.bio-stats-col {
-    display: flex;
-    flex-direction: row;
-    gap: 15px;
+    gap: 18px;
     width: 100%;
 }
 
-.bio-stat {
-    flex: 1;
+.bio-sub-tabs {
+    display: flex;
+    gap: 4px;
+    border-bottom: 1px solid var(--sys-border);
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+}
+
+.bio-sub-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.bio-sub-tab {
+    background: none;
+    border: none;
+    padding: 10px 16px;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    cursor: pointer;
+    box-shadow: inset 0 -2px 0 transparent;
+    transition: all 0.2s;
+    opacity: 0.65;
+    min-width: max-content;
+    border-radius: 3px 3px 0 0;
+}
+
+.bio-sub-tab:hover {
+    opacity: 0.9;
+    background: var(--sys-surface-hover);
+}
+
+.bio-sub-tab.active {
+    opacity: 1;
+    background: var(--sys-surface-hover);
+}
+
+.bio-sub-tab[data-bio-tab="hrv"].active {
+    box-shadow: inset 0 -2px 0 var(--sys-accent-crit);
+}
+
+.bio-sub-tab[data-bio-tab="sleep"].active {
+    box-shadow: inset 0 -2px 0 var(--sys-accent);
+}
+
+.bio-sub-tab[data-bio-tab="pulse"].active {
+    box-shadow: inset 0 -2px 0 var(--sys-accent-good);
+}
+
+.bio-sub-tab[data-bio-tab="energy"].active {
+    box-shadow: inset 0 -2px 0 var(--sys-accent-violet);
+}
+
+.bio-sub-tab-icon {
+    font-size: 1rem;
+}
+
+.bio-sub-tab[data-bio-tab="hrv"] .bio-sub-tab-icon {
+    color: var(--sys-accent-crit);
+}
+
+.bio-sub-tab[data-bio-tab="sleep"] .bio-sub-tab-icon {
+    color: var(--sys-accent);
+}
+
+.bio-sub-tab[data-bio-tab="pulse"] .bio-sub-tab-icon {
+    color: var(--sys-accent-good);
+}
+
+.bio-sub-tab[data-bio-tab="energy"] .bio-sub-tab-icon {
+    color: var(--sys-accent-violet);
+}
+
+.bio-sub-tab-info-group {
     display: flex;
     flex-direction: column;
-    background: rgba(148, 163, 184, 0.03);
-    padding: 12px 14px;
-    border-radius: 2px;
-    border-left: 2px solid var(--widget-color);
-    position: relative;
-    border: 1px solid var(--sys-border);
-    border-left-width: 3px;
-    border-left-color: var(--widget-color);
+    align-items: flex-start;
+    gap: 1px;
 }
 
-.bio-label {
-    font-family: var(--font-mono);
-    font-size: 0.55rem;
-    font-weight: 600;
-    color: var(--sys-text-muted);
-    letter-spacing: 0.15em;
-    margin-bottom: 4px;
-    text-transform: uppercase;
-    opacity: 0.7;
-}
-
-.bio-value {
-    font-size: 1.2rem;
-    color: var(--sys-text-bright);
-    font-weight: 700;
-    letter-spacing: -0.01em;
+.bio-sub-tab-label {
     font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 0.78rem;
+    color: var(--sys-text-bright);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    line-height: 1.2;
 }
 
-.bio-charts-container {
-    display: flex;
+.bio-sub-tab-hint {
+    font-family: var(--font-mono);
+    font-size: 0.58rem;
+    color: var(--sys-text-muted);
+    letter-spacing: 0.1em;
+    line-height: 1;
+}
+
+/* Bio Panels */
+.bio-panel {
+    display: none;
     flex-direction: column;
+    gap: 16px;
+    animation: fadeIn 0.25s ease;
+}
+
+.bio-panel.active {
+    display: flex;
+}
+
+.bio-panel-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
     gap: 20px;
 }
 
-.bio-chart-group {
+.bio-panel-stat {
     display: flex;
     flex-direction: column;
+    gap: 6px;
+}
+
+.bio-panel-label {
+    font-family: var(--font-mono);
+    font-size: 0.66rem;
+    color: var(--sys-text-muted);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+}
+
+.bio-value-row {
+    display: flex;
+    align-items: baseline;
+    gap: 6px;
+}
+
+.bio-panel-value {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--sys-text-bright);
+    line-height: 1;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+}
+
+.bio-panel-unit {
+    font-family: var(--font-mono);
+    font-size: 0.9rem;
+    color: var(--sys-text-muted);
+    font-weight: 600;
+}
+
+.bio-metrics-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 4px;
+}
+
+.bio-pill {
+    font-family: var(--font-mono);
+    font-size: 0.64rem;
+    letter-spacing: 0.08em;
+    color: var(--sys-text-main);
+    background: var(--sys-bg);
+    border: 1px solid var(--sys-border);
+    padding: 3px 8px;
+    border-radius: 2px;
+    font-variant-numeric: tabular-nums;
+}
+
+.bio-panel-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    text-align: right;
+    max-width: 50%;
     gap: 10px;
 }
 
-.chart-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    padding: 0 4px;
+.bio-panel-description {
+    font-size: 0.86rem;
+    color: var(--sys-text-main);
+    line-height: 1.5;
 }
 
-.chart-title {
+.bio-panel-updated {
     font-family: var(--font-mono);
-    font-size: 0.6rem;
-    font-weight: bold;
-    color: var(--widget-color);
+    font-size: 0.62rem;
+    color: var(--sys-text-muted);
     letter-spacing: 0.1em;
-    opacity: 0.8;
-}
-
-.chart-value {
-    font-family: var(--font-mono);
-    font-size: 0.8rem;
-    font-weight: bold;
-    color: var(--sys-text-bright);
-}
-
-.bio-chart-col {
-    height: 120px;
-    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.5));
+    background: var(--sys-bg);
     border: 1px solid var(--sys-border);
-    position: relative;
-    overflow: hidden;
+    padding: 4px 8px;
     border-radius: 2px;
 }
 
-.telemetry-svg {
+.bio-chart-wrapper {
+    position: relative;
+    width: 100%;
+    height: 230px;
+    background: var(--sys-chart-bg);
+    border: 1px solid var(--sys-border);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.bio-chart-area {
+    position: absolute;
+    inset: 0;
+}
+
+.telemetry-svg-v2 {
     width: 100%;
     height: 100%;
     display: block;
+    touch-action: pan-y;
 }
 
-/* Glow effect for telemetry lines */
 .telemetry-path {
-    filter: drop-shadow(0 0 4px currentColor);
+    filter: drop-shadow(0 0 5px currentColor);
 }
 
-.live-chart {
-    background-image:
-        linear-gradient(rgba(255, 255, 255, .03) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, .03) 1px, transparent 1px);
-    background-size: 20px 20px;
-}
-
-/* =========================================================================
-   Legacy flex-col helper (kept for backwards compat)
-   ========================================================================= */
-.flex-col {
-    flex-direction: column;
-    align-items: center;
+.chart-tooltip {
+    position: absolute;
+    background: var(--sys-tooltip-bg);
+    border: 1px solid var(--sys-border-strong);
+    padding: 7px 11px;
+    border-radius: 4px;
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--sys-text-bright);
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(-4px);
+    transition: opacity 0.15s, transform 0.15s;
+    box-shadow: var(--sys-shadow);
+    z-index: 10;
     text-align: center;
+    white-space: nowrap;
+}
+
+.chart-tooltip.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.chart-tooltip strong {
+    display: block;
+    margin-bottom: 2px;
+    font-size: 0.85rem;
+}
+
+@media (max-width: 1050px) {
+    .dossier-layout {
+        flex-wrap: wrap;
+    }
+    .dossier-stats {
+        border-left: none;
+        border-top: 1px solid var(--sys-border);
+        padding-left: 0;
+        padding-top: 18px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        width: 100%;
+        gap: 18px;
+    }
 }
